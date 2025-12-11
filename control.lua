@@ -25,7 +25,7 @@ script.on_init(function()
         return
     end
 
-    assert(game.surfaces.rubia, {"", "error-messages.rubia-does-not-exist", "error-messages.train-migrator-base"})
+    if not game.surfaces.rubia then error{"", {"error-messages.rubia-does-not-exist"}, {"error-messages.train-migrator-base"}} end
 
     local trashdragon_done = false
     for _, force in pairs(game.forces) do
@@ -33,7 +33,7 @@ script.on_init(function()
             trashdragon_done = true; break
         end
     end
-    assert(trashdragon_done, {"", "error-messages.trashdragon-incomplete", "error-messages.train-migrator-base"})
+    if not trashdragon_done then error{"", {"error-messages.trashdragon-incomplete"}, {"error-messages.train-migrator-base"}} end
 
     local roll_stocks = {"rubia-armored-locomotive", "rubia-armored-cargo-wagon", "rubia-armored-fluid-wagon"}
     --local roll_stock_count = {}
@@ -48,12 +48,14 @@ script.on_init(function()
             end
         end
         --roll_stock_count[entry] = current_count
-        table.insert(production_string, "      __ENTITY__" .. entry .. "__ = " .. tostring(current_count) .. " / " .. tostring(ROLLING_STOCK_REQ) .. "/n")
+        table.insert(production_string, "      __ENTITY__" .. entry .. "__ = " .. tostring(current_count) .. " / " .. tostring(ROLLING_STOCK_REQ) .. "\n")
         sufficient_rolling_stock = sufficient_rolling_stock and (current_count >= ROLLING_STOCK_REQ)
     end
 
-    assert(sufficient_rolling_stock, {"", "error-messages.rolling-stock-insufficient", production_string, "error-messages.train-migrator-base"})
+    if not sufficient_rolling_stock then error{"", {"error-messages.rolling-stock-insufficient"}, production_string, {"error-messages.train-migrator-base"}} end
 
     --Refuel to prevent jank from trains with insufficient fuel
     refuel_all_trains()
+
+    game.print({"error-messages.successful-migration"})
 end)
