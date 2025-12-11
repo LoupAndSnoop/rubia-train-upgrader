@@ -1,0 +1,8 @@
+{
+    "entity":
+    [
+      ["locomotive", "rubia-armored-locomotive"],
+      ["cargo-wagon", "rubia-armored-cargo-wagon"],
+      ["fluid-wagon", "rubia-armored-fluid-wagon"]
+    ]
+}

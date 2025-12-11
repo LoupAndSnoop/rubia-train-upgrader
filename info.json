@@ -1,0 +1,16 @@
+{
+    "name": "rubia-train-upgrader",
+    "version": "0.69.1",
+    "title": "Rubia Train Upgrader",
+    "author": "Loup&Snoop, 2025",
+    "factorio_version": "2.0",
+    "dependencies": ["base >= 2.0.72",
+        "rubia >= 0.69.127"
+    ],
+    "space_travel_required": true,
+    "description": "Upgrade all vanilla trains to Rubia's armored trains. This mod requires 1000 of each armored train piece to be made before loading into the save, and is one-time use per save file. Please see restrictions on the mod portal.",
+    "homepage": "https://discord.gg/CaDJzEj557",
+    "package":{
+        "ignore":[ "**/*.mp3", "**/*.xcf", ".vscode/*", "deprecated/*"]
+    }
+}
